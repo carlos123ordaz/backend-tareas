@@ -18,7 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {
     res.json({
         status: 'ok',
-        version: '1.0.0',
+        version: '2.0.0',
         message: 'TimeTracker API - Running',
         timestamp: new Date().toISOString()
     });
