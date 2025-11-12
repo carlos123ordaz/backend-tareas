@@ -2,11 +2,13 @@ const Task = require("../models/Task");
 
 const createTask = async (req, res) => {
     try {
-        const { userId, nombre, color } = req.body;
+        const { userId, nombre, areaId, color, withPause, } = req.body;
 
         const task = new Task({
             userId,
             nombre,
+            areaId,
+            withPause,
             color: color || '#607D8B'
         });
 
@@ -18,10 +20,10 @@ const createTask = async (req, res) => {
     }
 };
 
-const getTasksByUser = async (req, res) => {
+const getTasksByArea = async (req, res) => {
     try {
-        const { userId } = req.params;
-        const tasks = await Task.find({ userId, activa: true }).sort({ createdAt: -1 });
+        const { areaId } = req.params;
+        const tasks = await Task.find({ activa: true, areaId }).sort({ createdAt: -1 });
         return res.status(200).json(tasks);
     } catch (error) {
         console.error(error);
@@ -33,7 +35,7 @@ const updateTask = async (req, res) => {
     try {
         const { id } = req.params;
         const updates = req.body;
-        
+
         const task = await Task.findByIdAndUpdate(id, updates, { new: true });
         return res.status(200).json({ msg: 'Tarea actualizada', task });
     } catch (error) {
@@ -55,7 +57,7 @@ const deleteTask = async (req, res) => {
 
 module.exports = {
     createTask,
-    getTasksByUser,
+    getTasksByArea,
     updateTask,
     deleteTask
 };

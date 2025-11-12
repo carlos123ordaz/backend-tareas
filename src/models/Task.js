@@ -6,6 +6,11 @@ const TaskSchema = Schema({
         ref: 'user',
         required: true
     },
+    areaId: {
+        type: Schema.Types.ObjectId,
+        ref: 'area',
+        require: true
+    },
     nombre: {
         type: String,
         required: true
@@ -13,6 +18,10 @@ const TaskSchema = Schema({
     color: {
         type: String,
         default: '#607D8B'
+    },
+    withPause: {
+        type: Boolean,
+        default: true
     },
     activa: {
         type: Boolean,

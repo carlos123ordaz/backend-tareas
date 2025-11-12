@@ -5,7 +5,6 @@ const cors = require('cors');
 require('./models/index');
 
 const port = process.env.PORT || 4000;
-const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
 const corsOptions = {
     origin: '*', 
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
@@ -36,6 +35,7 @@ app.get('/health', (req, res) => {
 app.use('/api/users', require('./routes/User'));
 app.use('/api/entries', require('./routes/TimeEntry'));
 app.use('/api/tasks', require('./routes/Task'));
+app.use('/api/areas', require('./routes/Area'));
 
 app.use('*', (req, res) => {
     res.status(404).json({
@@ -54,11 +54,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(port, '0.0.0.0', () => {
-    console.log('=================================');
-    console.log('🚀 TimeTracker Backend Server');
-    console.log('=================================');
     console.log(`📡 Server running on port: ${port}`);
-    console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
-    console.log(`🔗 Frontend URL: ${frontendUrl}`);
-    console.log('=================================');
 });

@@ -1,14 +1,14 @@
 const express = require('express');
 const {
     createTask,
-    getTasksByUser,
     updateTask,
-    deleteTask
+    deleteTask,
+    getTasksByArea
 } = require('../controllers/Task');
 const router = express.Router();
 
 router.post('/create', createTask);
-router.get('/user/:userId', getTasksByUser);
+router.get('/area/:areaId', getTasksByArea);
 router.put('/:id', updateTask);
 router.delete('/:id', deleteTask);
 

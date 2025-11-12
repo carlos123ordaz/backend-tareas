@@ -1,5 +1,4 @@
 const { Schema, model } = require('mongoose');
-
 const SegmentoSchema = Schema({
     inicio: {
         type: Date,
@@ -7,6 +6,17 @@ const SegmentoSchema = Schema({
     },
     fin: {
         type: Date
+    }
+}, { _id: false });
+
+const DescripcionSchema = Schema({
+    texto: {
+        type: String,
+        required: true
+    },
+    timestamp: {
+        type: Date,
+        default: Date.now
     }
 }, { _id: false });
 
@@ -25,18 +35,32 @@ const TimeEntrySchema = Schema({
         type: String,
         required: true
     },
+    withPause: {
+        type: Boolean,
+        default: true
+    },
+    descripciones: [DescripcionSchema],
     color: {
         type: String,
         default: '#607D8B'
     },
+    areaId: {
+        type: Schema.Types.ObjectId,
+        ref: 'area',
+        require: true
+    },
     fecha: {
-        type: String, // formato YYYY-MM-DD
+        type: String,
         required: true
     },
     segmentos: [SegmentoSchema],
     duracionTotal: {
-        type: Number, // en segundos
+        type: Number,
         default: 0
+    },
+    ultimoHeartbeat: {
+        type: Date,
+        default: Date.now
     },
     estado: {
         type: String,
@@ -51,3 +75,4 @@ TimeEntrySchema.index({ userId: 1, fecha: 1 });
 TimeEntrySchema.index({ userId: 1, taskId: 1, fecha: 1, estado: 1 });
 
 module.exports = model('timeentry', TimeEntrySchema);
+
