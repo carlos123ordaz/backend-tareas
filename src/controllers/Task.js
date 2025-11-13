@@ -3,7 +3,10 @@ const Task = require("../models/Task");
 const createTask = async (req, res) => {
     try {
         const { userId, nombre, areaId, color, withPause, } = req.body;
-
+        const existe = await Task.findOne({ nombre, areaId });
+        if (existe) {
+            return res.status(404).send({ error: 'La tarea ya existe' });
+        }
         const task = new Task({
             userId,
             nombre,
